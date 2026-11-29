@@ -47,6 +47,8 @@
 	content
 }
 
+#let hcmut = 1
+
 #let cover1(
   title_,
   year: none,
@@ -55,6 +57,9 @@
   date: none,
   version: none,
 	department: none,
+  author: none,
+  authors: none,
+  school: hcmut
 ) = {
 	let supernormalsize(content) = {
 		text(size: 16pt, weight: "extralight", content)
@@ -68,6 +73,7 @@
 
 	set par(justify: false)
 
+  place(top+center, float: true, scope: "parent",
   align(center)[
     #v(1.2cm)
     
@@ -85,22 +91,35 @@
       #supernormalsize(year)
     ]
 
-    #normalsize([
-			#if department != none  [#department #linebreak()]
-			Ho Chi Minh University of Technology (HCMUT), VNU-HCM])
+    #normalsize(
+			if department != none [#department #linebreak()]
+    )
+
+    #normalsize(
+      if school == hcmut [Ho Chi Minh University of Technology (HCMUT), VNU-HCM] else if school == none [] else [#school]
+    )
 
     #if instructor != none [
       #normalsize([#bold[Instructor:] #instructor])
     ]
 
+    #if author != none [
+      #normalsize([#bold[Author:] #author])
+    ]
+
+    #if authors != none [
+      #normalsize([#bold[Authors:] #authors])
+    ]
+
     #normalsize(
-			if date == none [(Set `date:` here)] else [#date.display("[month repr:long] [day], [year]")]
+      if date == none [] else [#date.display("[month repr:long] [day], [year]")]
 		)
 
     #if version != none [
       #normalsize(bold[Current version: ] + version)
     ]
   ]
+  )
 }
 
 #let cover = cover1
