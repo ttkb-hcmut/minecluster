@@ -1,0 +1,13 @@
+disterl:
+  type: web
+  url: https://www.erlang.org/doc/system/distributed.html
+  title: Distributed Erlang
+distex:
+  type: web
+  url: https://elixir.hexdocs.pm/main/distributed-tasks.html
+  title: Distributed Elixir
+unity.netcode.migration:
+  type: web
+  url: https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/host-migration/host-migration-systems.html
+  title: Host Migration Systems
+# vi: set ft=yaml:
