@@ -44,7 +44,9 @@ also tightly, portably wrapped in a single Windows executable.
 == Portability
 #include "portability.typ"
 == Discussion
-== Top-level development
+#import "prgm-top.typ"
+== Top-level development #footnote(prgm-top.note)
+#prgm-top.content
 == Windows development
 == Related works
 #include "related-works.typ"
