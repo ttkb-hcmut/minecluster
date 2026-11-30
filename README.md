@@ -7,3 +7,7 @@ Minecraft server that implements automatic host transfer
 ``` shell
 iex.bat -S mix
 ```
+## Nix
+``` sh
+nix-shell --command 'iex -S mix'
+```
