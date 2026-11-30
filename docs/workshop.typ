@@ -18,8 +18,8 @@ Le Anh Quan
 = #text(size: 12pt)[Nodes and agents: extending the Minecraft world to serve by demand]
 #[
 #set list(marker: none, body-indent: 0pt)
- - Le Cong Minh KHANG #footnote[Ho Chi Minh University of Technology, {lecongminh.khang|bao.le108101}\@hcmut.edu.vn] <b>
- - Le Nguyen Gia BAO @b
+ - Le Cong Minh KHANG #footnote[Ho Chi Minh University of Technology, {lecongminh.khang|bao.le108101}\@hcmut.edu.vn] <ttkb-hcmut>
+ - Le Nguyen Gia BAO @ttkb-hcmut
  - Le Anh QUAN #footnote[Ho Chi Minh University of Technology, {}]
 ]
 We will describe a system that we've designed and internally implemented at
