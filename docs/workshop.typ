@@ -42,6 +42,7 @@ also tightly, portably wrapped in a single Windows executable.
 == Coupled subsystem
 #include "gui.typ"
 == Portability
+#include "portability.typ"
 == Discussion
 == Top-level development
 == Windows development
