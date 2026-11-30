@@ -12,12 +12,4 @@ Most importantly, none of the minecraft examples above demonstrated a combinatio
 
 Our host transfer aims to be seamless. This can be seen as seamless backend server transfer #footnote("https://www.reddit.com/r/Minecraft/comments/1uofoa7/no_disconnect_no_loading_screen_just_a_seamless/"). This is packet forwarding. This requires intercepting Minecraft server packets, deep integration with minecraft server communication protocol. Recently, minecraft 1.20.1 introduces transfer packets which, for first time, formalizes packet forwarding. Minecluster's host transfer is a shallow integration, the server program is managed in the fashion that it is started by shell-out running the server program command, it is managed as an external process by the operating system, there's no controlling of its egress or ingress trafficking, only its lifecycle.
 
-// In the literature of virtual machines:
-// Host election
-// State preservation
-// {Graceful|} hand-over
-// Chained migrations
-// Packet forwarding
-//
-
 // #bibliography("works.yml")
