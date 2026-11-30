@@ -38,11 +38,8 @@ also tightly, portably wrapped in a single Windows executable.
 == Vocabulary
 == The c-tree
 == Putting it all together: transferrence
-== Compilation
-== Deployment
-== Evaluation
-== Testing
-== Coupled GUI client
+== Synchronization: pushing FB to its limit
+== Coupled subsystem
 #include "gui.typ"
 == Portability
 == Discussion
