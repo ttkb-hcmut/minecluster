@@ -46,5 +46,6 @@ also tightly, portably wrapped in a single Windows executable.
 == Top-level development
 == Windows development
 == Related works
+#include "related-works.typ"
 == Acknowledgement
 #bibliography("works.yml")
