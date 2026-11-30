@@ -32,6 +32,7 @@ also tightly, portably wrapped in a single Windows executable.
 == Background: automatic host transfer
 #include "background.typ"
 == Motivating example
+#include "example.typ"
 == Contributions
 #include "contribution.typ"
 == Overview
