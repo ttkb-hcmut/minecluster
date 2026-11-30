@@ -42,6 +42,9 @@ also tightly, portably wrapped in a single Windows executable.
 == Deployment
 == Evaluation
 == Testing
+== Coupled GUI client
+#include "gui.typ"
+== Portability
 == Discussion
 == Top-level development
 == Windows development
