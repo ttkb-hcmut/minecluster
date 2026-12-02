@@ -9,7 +9,6 @@
 	instructor: [Đỗ Quang Hào],
 	version: "v1.0",
 	department: [Department of Computer Science and Engineering],
-	date: datetime.today()
 )
 #pagebreak()
 #set page(margin: (x: 5cm, y: 5cm))
@@ -74,6 +73,8 @@ TODO: images (idk how to put a video here)
 ))
 
 = Discussion
+
+== Common issues
 
 Issue 1: Didn't disable swap properly on Fedora. Need to disable zram.
 
