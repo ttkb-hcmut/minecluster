@@ -56,6 +56,8 @@
   date: none,
   version: none,
 	department: none,
+  author: none,
+  authors: none,
 ) = {
 	let supernormalsize(content) = {
 		text(size: 16pt, weight: "extralight", content)
@@ -92,6 +94,14 @@
 
     #if instructor != none [
       #normalsize([#bold[Instructor:] #instructor])
+    ]
+
+    #if author != none [
+      #normalsize([#bold[Author:] #author])
+    ]
+
+    #if authors != none [
+      #normalsize([#bold[Authors:] #authors])
     ]
 
     #normalsize(
