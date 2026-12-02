@@ -51,6 +51,18 @@ If everything is setup correctly, the `Consumer` should repeatedly print out `no
 
 TODO: images (idk how to put a video here)
 
+= Discussion
+
+Issue 1: Didn't disable swap properly on Fedora. Need to disable zram.
+
+Issue 2: Local path provisioner error, cause is related to Issue 4.
+
+Issue 3: Disk pressure. Cause is unclear, probably was total disk usage exceeding 90%. Solution is to modify /var/lib/kubelet/config.yaml to artificially extend the limit. Also, remember that the config file is reset for each `kubeadm {reset|init}` command.
+
+Issue 4: Flickering kubernetes API server / TLS error. Cause is CNI systemd cgroup not enabled, the config might have been edited wrong / with typo, and there's no schema validation system. Solution is to rewrite it properly.
+
+Issue 5: CoreDNS looping, crashing, thus the kafka name service not working. Cause unknown. Solution is to `kubectl rollout restart` the CoreDN pod.
+
 = Related works
 TODO(Bao): complain about the mandetory "production" way this lab wants us to do (contrast this against the convenient, high-level CLIs like minikube @minikube and k3s @k3s). This "production" way is involved, but lends itself to much expressiveness so that we cater our system to our needs.
 Another distributed system framework is Erlang's @disterl Elixir @distex . The setup process of it is simple as you only need to install Elixir and epmd which is available on windows and linux. Then, connection is as simple as starting up any client with elixir using 1 function with a name, then connect to other started elixir client on the same network by 1 line command/function. Finally communication potocol is barebones yet robust. Call a defined function with passed in data on a different client with :erpc, and utilize Elixir's Agents, tasks, processes to design a network for distributing work, communicating messages, transfer files between the clients.
