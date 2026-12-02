@@ -29,7 +29,6 @@ This section outlines the particular setups we did the lab assignment on:
  - Le Nguyen Gia Bao: TODO(Bao):write about how hes running on his daily driver fedora
  - Lê Anh Quân: write about ...
 = Methodology
-== lab notes
 we follow lab notes available to us on the lms as best we can with a few tweaks for our specific circumstances. Specifically:
  + Disable `SELINUX` and firewalls
  + Setting up hostnames for the machines is handled via Tailscale, as we have already have it set up before hand. It allows you to refer to Tailscale assigned names similarly across the web
