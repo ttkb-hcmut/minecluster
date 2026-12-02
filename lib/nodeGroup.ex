@@ -45,6 +45,22 @@ defmodule NodeGroup do
     nil
   end
 
+  def configFirebase(pid\\nil, sid\\nil) do
+    if is_nil(pid) or is_nil(sid)do
+      Log.error(nil,"Failed firebase configuration, please provide both pid and sid")
+    else
+      g = Agent.get(:group, & &1)
+      case NodeGroup.getConfig(g) do
+        nil -> Log.error(nil,"Not currently in a group")
+        d -> d
+        |> Map.put("central",%{"firebase" => %{"project_id" => pid, "site_id" => sid}})
+        |> NodeGroup.setConfig(g)
+        Log.info(nil,"Configured Firebase Central:\n project_id => #{Log.dataHold}\n site_id => #{Log.dataHold}",[pid,sid])
+      end
+    end
+    nil
+  end
+
   def getConfig(group, cookie\\nil) do
     name = case cookie do
       nil ->
@@ -77,6 +93,7 @@ defmodule NodeGroup do
       }
     end
   end
+
   def setConfig(data,group) do
     if(group not in NodeGroup.list()) do
       Log.error(nil,"No group found with name: "<>Log.dataHold, [group]);
@@ -125,8 +142,9 @@ defmodule NodeGroup do
       Log.error(nil,"Not connected to a group")
     c ->
       ################## CALLING OUT TO ALL MY FELLOW NODES
-      l = NodeGroup.getConfig(nil,c) |> Map.get("connections",[])
-      {_,d} = l |> Map.put("connections",
+      config = NodeGroup.getConfig(nil,c)
+      l = config |> Map.get("connections",[])
+      d = config |> Map.put("connections",
         Node.list |> Utils.inParallel(fn ele ->
           :erpc.call(ele,fn ->
             [ Node.self |> Atom.to_string |
@@ -182,7 +200,8 @@ defmodule NodeGroup do
       |> Utils.inParallel(fn ele -> :erpc.call(ele |> String.to_atom,fn ->
         dnew |> NodeGroup.setConfig(NodeGroup.list(:map) |> Map.get(c, nil))
       end) end)
-      Log.detail(nil,"Synced group config: " <> Log.dataHold,[dnew])
+      IO.inspect dnew
+      Log.detail(nil,"Synced group config: " <> Log.dataHold,dnew)
     end
     nil
   end

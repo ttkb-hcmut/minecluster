@@ -239,7 +239,7 @@ class ScrollableList2(ttk.Frame):
     self.frame.grid(row = 0,column = 0)
     self.frame.grid_columnconfigure(index=(0,),weight=1)
     self.window = self.canvas.create_window((0, 0), window=self.frame, anchor= "nw")
-    excess = 20*Ste.PAD.value
+    excess = 5*Ste.PADD.value
     self.bind("<Configure>", func = lambda event: self.canvas.itemconfig(self.window,width = event.width - excess))
     self.frame.bind("<Configure>",lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")) or (self.canvas.yview_moveto(1.0) if self.tryBottom and stickToBottom else False))
     
@@ -252,12 +252,12 @@ class ScrollableList2(ttk.Frame):
     self.bindings()
 
   def bindings(self):
-    match sys.platform:
-      case "win32" | "darwin":
-        self.frameframe.bind("<MouseWheel>", lambda e: self.canvas.yview_scroll(int(- e.delta/20),what="unit") or self.setBottom())
-      case "linux":
-        self.frameframe.bind("<Button-4>", lambda e: self.canvas.yview_scroll(int(- 5),what="unit") or self.setBottom())
-        self.frameframe.bind("<Button-5>", lambda e: self.canvas.yview_scroll(int(5),what="unit") or self.setBottom())
+    # match sys.platform:
+    #   case "win32" | "darwin":
+    #     self.frameframe.bind("<MouseWheel>", lambda e: self.canvas.yview_scroll(int(- e.delta/20),what="unit") or self.setBottom())
+    #   case "linux":
+    #     self.frameframe.bind("<Button-4>", lambda e: self.canvas.yview_scroll(int(- 5),what="unit") or self.setBottom())
+    #     self.frameframe.bind("<Button-5>", lambda e: self.canvas.yview_scroll(int(5),what="unit") or self.setBottom())
     self.canvas.bind("<Configure>", lambda event: [i.configure(wraplength=event.width - self.scrollbar.winfo_width()) for i in self.li])
     
 import tkinter as tk

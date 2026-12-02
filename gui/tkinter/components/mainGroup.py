@@ -104,7 +104,7 @@ class GroupInfo(ttk.Frame):
     self.centralAddress.config( text = "...") 
     for k,v in central.items():
       self.centralSource.config(  text = k)  
-      self.centralAddress.config( text = v) 
+      self.centralAddress.config( text = str(v) if len(str(v))<10 else str(v)[:7] + "...") 
       self.lt.get(id="copyCentral").config(command= lambda data = v: copyToClipboard(self,data))
     self.memberList.set(data.get("connections",[])) 
 
@@ -171,6 +171,27 @@ class GroupControls(ttk.Frame):
     self.currGroup.newRow(
       self.currGroup.button(text="Become Central", command = lambda: controller.sendFetch("command",["group","role","central"])),
     )
+    self.currGroup.newRow(self.currGroup.cell(Tablerone,id = "firebaseConfig"))
+    self.firebaseConfig = self.currGroup.get(id="firebaseConfig")
+    self.firebaseConfig.newRow(self.firebaseConfig.label(text="Group has no firebase config"))
+    self.firebaseConfig.newRow(self.firebaseConfig.label(text="project id:"))
+    self.firebaseConfig.newRow(self.firebaseConfig.entry(id="pid"))
+    self.firebaseConfig.newRow(self.firebaseConfig.label(text="site id:"))
+    self.firebaseConfig.newRow(self.firebaseConfig.entry(id="sid"))
+    self.firebaseConfig.newRow(
+      self.firebaseConfig.button(
+        text="Save",
+        command= lambda: (
+          controller.sendFetch("command",[
+            "group","firebase",
+            "-pid", self.firebaseConfig.get(id="pid").get(),
+            "-sid", self.firebaseConfig.get(id="sid").get(),
+          ]),
+          controller.sendFetch("api","group/status")
+          )
+        )
+      )
+
     self.currGroup.newRow(self.currGroup.cell(Tablerone,id = "installServer"))
     self.installServer = self.currGroup.get(id="installServer")
     self.installServer.newRow(self.installServer.label(text="Group has no server"))
@@ -213,7 +234,7 @@ class GroupControls(ttk.Frame):
     self.s_inagroup = tk.BooleanVar(self,False)
     self.s_servered = tk.BooleanVar(self,False)
     
-    controller.subscribe("groupStatusName",   lambda data: self.refreshCurrentConnectedGroup(data,"name")  )
+    controller.subscribe("groupStatusName"  , lambda data: self.refreshCurrentConnectedGroup(data,"name")  )
     controller.subscribe("groupStatusCookie", lambda data: self.refreshCurrentConnectedGroup(data,"cookie"))
     controller.subscribe("groupStatusServer", lambda data: self.s_servered.set(data is not None))
     self.refreshCurrentConnectedGroup(controller.get("groupStatusName"),"name")  

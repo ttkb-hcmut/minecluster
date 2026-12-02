@@ -419,24 +419,8 @@ defmodule Cli do
             i: "Shows information about the group you are in",
             a: fn _ -> NodeGroup.status() |> Log.flush; nil end
           },
-          # add: %{
-          #   i: "Adds all nodes currently connected or provided address arg to the group currently in or provided arg",
-          #   a: nil,
-          #   c: %{
-          #     "": %{
-          #       i: "Address to be added to group",
-          #       a: fn {_,_,[a|_]} -> Naas.addGroup(a) end,
-          #       c: %{
-          #         "": %{
-          #           i: "Group to add to",
-          #           a: fn {_,_,[g,a|_]} -> Naas.addGroup(a,g) end
-          #         }
-          #       }
-          #     }
-          #   }
-          # },
           sync: %{
-            i: "Collects all other connections from other nodes in this group",
+            i: "Syncronize your group config with your group",
             a: fn _ -> NodeGroup.syncConfig() end
           },
           role: %{
@@ -444,15 +428,15 @@ defmodule Cli do
             a: nil,
             c: %{
               online: %{
-                i: "Collects all other connections from other nodes in this group",
+                i: "Set yourself to no role",
                 a: fn _ -> NodeGroup.setRole(:online) end
               },
               host: %{
-                i: "Collects all other connections from other nodes in this group",
+                i: "Set yourself to Host",
                 a: fn _ -> NodeGroup.setRole(:host) end
               },
               central: %{
-                i: "Collects all other connections from other nodes in this group",
+                i: "Set yourself to Central",
                 a: fn _ -> NodeGroup.setRole(:central) end
               },
             }
@@ -502,6 +486,17 @@ defmodule Cli do
                   }
                 }
               },
+            }
+          },
+          firebase: %{
+            i: "Sets a group's Firebase central (can only do this once before distributing the config to other group members)",
+            a: fn opts -> NodeGroup.configFirebase(
+              opts |> Map.get("-pid",[]) |> List.first,
+              opts |> Map.get("-sid",[]) |> List.first)
+            end,
+            p: %{
+              "-pid" => "[REQUIRED] Project id",
+              "-sid" => "[REQUIRED] Site id",
             }
           },
         },

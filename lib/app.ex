@@ -36,7 +36,7 @@ defmodule App.Supervisor do
 		children = if not is_nil(key) do
       [{Goth, name: App.Goth, source: {:service_account, key}}]
     else
-      Log.error(nil,"Firebase API key not found, please provide as an env variable")
+      Log.error(nil,"Firebase API key file path not found, please provide as an env variable")
       []
     end
 		Supervisor.init(children, strategy: :one_for_one)
