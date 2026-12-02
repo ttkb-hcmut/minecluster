@@ -9,5 +9,11 @@ Elixir is a compiled programming language, an Elixir project (usually managed by
 
 Logging to screen is very pleasant for async, concurrent code. The CLI prompt doesn't get clipped for new async messages, something that most CLIs don't support.
 
+The interactive shell also exposes itself through a rich API set ie. through the $"IEx"$ module, demonstrating iex's high programmability. It's possible to configure history behavior, syntax highlighting, etc.
+
 _Example_. For $"Firebase"_0$, the development environment involves an editor to write code, and an interactive Elixir shell instance to execute and test the code. Specifically, code changes can be sync-ed with the Elixir shell by running $"Code"."reload"$, which creates a new $"Firebase"_0$ module which supersedes the previous one of the same name. The user can then use the new code. In the same $"Firebase"_0$ module, standalone test functions can be created. These functions aren't used by production code so they will be eliminated in production compilation. But they are available in the Elixir shell which is development mode. The user can run these functions individually. These are unit tests and intergration tests, they assert the flow of an average library user. These tests also dual-purpose as example code.
 ]
+
+(#note)
+
+#content
