@@ -95,7 +95,7 @@
     ]
 
     #normalsize(
-			if date == none [(Set `date:` here)] else [#date.display("[month repr:long] [day], [year]")]
+			if date != none [#date.display("[month repr:long] [day], [year]")]
 		)
 
     #if version != none [
