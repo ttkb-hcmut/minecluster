@@ -1,8 +1,9 @@
 #import "../lib/bk.typ/template.typ": *
 #show: doc.with(
-	department: [Computer Science Department],
+	department: [Computer Science Department and Engineering],
 	course: [Distributed Systems],
 )
+#set page(columns: 1)
 #cover(
 	[Distributed Systems Lab 1:\ Kubernetes and Kafka],
 	instructor: [Đỗ Quang Hào],
@@ -11,6 +12,7 @@
 	date: datetime.today()
 )
 #pagebreak()
+#set page(margin: (x: 5cm, y: 5cm))
 #set heading(numbering: "I.1.")
 
 
