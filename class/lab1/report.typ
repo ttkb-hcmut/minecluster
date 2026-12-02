@@ -53,6 +53,26 @@ If everything is setup correctly, the `Consumer` should repeatedly print out `no
 
 TODO: images (idk how to put a video here)
 
+#place(auto, scope: "parent", float: true, figure(
+  image("pic1.png", width: 13cm),
+  caption: [Nodes are working]
+))
+
+#place(auto, scope: "parent", float: true, figure(
+  image("pic2.png", width: 19cm),
+  caption: [Pods are working]
+))
+
+#place(auto, scope: "parent", float: true, figure(
+  image("pic3_cropped.png", width: 14cm),
+  caption: [Server is listening and responding]
+))
+
+#place(auto, scope: "parent", float: true, figure(
+  image("pic4_cropped.png", width: 14cm),
+  caption: [Client is sending]
+))
+
 = Discussion
 
 Issue 1: Didn't disable swap properly on Fedora. Need to disable zram.
