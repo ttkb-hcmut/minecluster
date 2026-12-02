@@ -1,4 +1,3 @@
-#!/usr/bin/env -S sh -c 'nix-shell --command "python $@"' --
 import grpc, sys, time
 from concurrent import futures
 # start generated

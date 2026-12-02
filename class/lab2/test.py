@@ -1,4 +1,3 @@
-#!/usr/bin/env -S sh -c 'nix-shell --command "python $@"' --
 import grpc, sys
 # start generated
 import comm_pb2, comm_pb2_grpc
