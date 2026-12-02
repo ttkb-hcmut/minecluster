@@ -85,6 +85,10 @@ Issue 4: Flickering kubernetes API server / TLS error. Cause is CNI systemd cgro
 
 Issue 5: CoreDNS looping, crashing, thus the kafka name service not working. Cause unknown. Solution is to `kubectl rollout restart` the CoreDN pod.
 
+== Alternative setup
+
+Most of the laboratory work has assumed a kubernetes setup on Linux machines like Ubuntu. This report has been mostly conducted in Fedora. However, recent development has led us to provide an alternative setup in NixOS as well. We provide `configuration.nix` and `system-configuration.nix` which implements a full Nix virtual machine with a working Kubernetes plus Kafka installation. There are many benefits for using Nix for writing virtual machine, amongst which is reproducibility as a system configuration in Nix is functional, declarative, involving little to no state mutation.
+
 = Related works
 
 TODO(Bao): complain about the mandetory "production" way this lab wants us to do (contrast this against the convenient, high-level CLIs like minikube @minikube and k3s @k3s). This "production" way is involved, but lends itself to much expressiveness so that we cater our system to our needs.
