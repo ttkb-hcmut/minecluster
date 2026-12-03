@@ -9,6 +9,7 @@
 	instructor: [Đỗ Quang Hào],
 	version: "v1.0",
 	department: [Department of Computer Science and Engineering],
+	authors: [Lê Công Minh Khang, Lê Nguyễn Gia Bảo, Lê Anh Duy]
 )
 #pagebreak()
 #set page(margin: (x: 5cm, y: 5cm))
@@ -25,9 +26,9 @@
 
 = Starting point
 This section outlines the particular setups we did the lab assignment on:
- - Le Cong Minh Khang: Ubuntu 24.04.1 lts running on a Windows 10 laptop via WSL
- - Le Nguyen Gia Bao: TODO(Bao):write about how hes running on his daily driver fedora
- - Lê Anh Quân: write about ...
+ - Lê Công Minh Khang (acomputer): Ubuntu 24.04.1 lts, running on a Windows 10 laptop via WSL
+ - Lê Nguyễn Gia Bảo (idea): Fedora 41, NixOS 26.05, both as daily drivers
+ - Lê Anh Duy: Ubuntu 25.04, running on a Windows 10 laptop via WSL
 = Methodology
 we follow lab notes available to us on the lms as best we can with a few tweaks for our specific circumstances. Specifically:
  + Disable `SELINUX` and firewalls
