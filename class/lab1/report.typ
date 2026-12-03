@@ -47,6 +47,10 @@ We followed lab notes available to us on the LMS as best we could, with a few tw
 
 Our kafka.yaml is largely based on the provided file on the LMS, with a few minor name tweaks.
 
+Our Python interpreter is managed by the uv CLI, which wraps over Python and venv and PIP and other related tools in a convenient `uv` super-command. For example, `uv run python` maps to `./.venv/bin/python3`.
+
+Our shell environment is backend-ed by Nix shell. The Nix shell has access to Nixpkgs which is a Linux package repository full of popular tools and libraries, including the uv CLI above. Every time the Nix shell is entered, these packages are automatically downloaded and synchronized. We changed the default Nix shell prompt to resemble that of the underlying Linux distro.
+
 To test the connections, we use 2 python files with `confluent_kafka` imported `server.py` and `client.py`.
  - `server.py` is a simple `Producer` sending test messages.
  - `client.py` is a simple `Consumer` that periodically polls for and prints any messages it finds to the terminal.
