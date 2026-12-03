@@ -21,12 +21,9 @@ def test_report(name):
 def test_streaming(stub):
   try:
     stream = stub.LotsOfReplies(comm_pb2.HelloRequest(name="Mi"), timeout=3.0)
-    for it in stream:
-      print(f"Recv {it.msg=}", file=sys.stderr)
-  except grpc.RpcError as e:
-    print(f"Failed {e.code()=} {e.details()=}", file=sys.stderr)
-  else:
-    print("Okay", file=sys.stderr)
+    for it in stream: print(f"Recv {it.msg=}", file=sys.stderr)
+  except grpc.RpcError as e: print(f"Failed {e.code()=} {e.details()=}", file=sys.stderr)
+  else: print("Okay", file=sys.stderr)
 
 def test_command(it, name):
   cmd = it.literal
