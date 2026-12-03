@@ -22,6 +22,6 @@ def serve():
   serving.start()
   print("listening on :50051", file=sys.stderr)
   try: serving.wait_for_termination()
-  except KeyboardInterrupt: pass
+  except KeyboardInterrupt: print(file=sys.stderr)
 
 if __name__.__eq__('__main__'): serve()
