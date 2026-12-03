@@ -14,3 +14,7 @@ k3s:
   type: Web
   url: https://k3s.io/
   title: K3s
+nixos-rebuild_build-vm:
+  type: Web
+  title: NixOS:nixos-rebuild build-vm - Official NixOS Wiki
+  url: https://wiki.nixos.org/wiki/NixOS:nixos-rebuild_build-vm
