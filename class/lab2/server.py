@@ -25,21 +25,17 @@ class GreeterServicer(comm_pb2_grpc.GreeterServicer):
       yield comm_pb2.HelloReply(msg=f"{i=} Introduce {(name+'i')=}")
       time.sleep(0.3)
 
-  def Delegate(self, request, context):
-    for i in range(999):
-      yield comm_pb2.Command(literal=f"print('test {i=}')")
-      time.sleep(1)
-
-  def Report(self, request, context):
-    if request.name in reports:
-      reports[request.name]['status'] = request.status
-      reports[request.name]['hp'] = 5
-    else:
-      t = threading.Thread(target=killer, args=(reports,request.name))
-      reports[request.name] = { 'status' : request.status, 'hp' : 5 }
-      t.start()
-    print(reports)
-    return comm_pb2.ReportReply()
+  def Report(self, req, context):
+    for request in req:
+      if request.name in reports:
+        reports[request.name]['status'] = request.status
+        reports[request.name]['hp'] = 5
+      else:
+        t = threading.Thread(target=killer, args=(reports,request.name))
+        reports[request.name] = { 'status' : request.status, 'hp' : 5 }
+        t.start()
+      print(reports)
+      yield comm_pb2.Command(literal=f"print('test ok {request.name}')")
 
 def serve():
   serving = grpc.server(futures.ThreadPoolExecutor(max_workers=10))

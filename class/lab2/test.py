@@ -12,11 +12,11 @@ def test_unary(stub):
   else:
     print("Okay", file=sys.stderr)
 
-def test_report(stub, name):
-  try:
-    res = stub.Report(comm_pb2.ReportContent(name=name, status="STATUS_OK"), timeout=2.0)
-  except grpc.RpcError as e:
-    print(f"Failed to report {e.code()=} {e.details()=}", file=sys.stderr)
+def test_report(name):
+  while True:
+    re = comm_pb2.ReportContent(name=name, status="STATUS_OK")
+    yield re
+    time.sleep(1)
 
 def test_streaming(stub):
   try:
@@ -28,15 +28,10 @@ def test_streaming(stub):
   else:
     print("Okay", file=sys.stderr)
 
-def test_command(stub, name):
-  try:
-    from_server = stub.Delegate(comm_pb2.DelegateInit(metaName=name))
-    for it in from_server:
-      cmd = it.literal
-      print(f"{name}> {cmd}")
-      exec(cmd)
-  except grpc.RpcError as e:
-    print(f"Failed to evaluate remote command {e.code()=} {e.details()=}", file=sys.stderr)
+def test_command(it, name):
+  cmd = it.literal
+  print(f"{name}> {cmd}")
+  exec(cmd)
 
 def main():
   args = argparse.ArgumentParser()
@@ -45,12 +40,9 @@ def main():
   print("calling to :50051", file=sys.stderr)
   with grpc.insecure_channel("localhost:50051") as chan:
     stub = comm_pb2_grpc.GreeterStub(chan)
-    t = threading.Thread(target=test_command, args=(stub,args.name))
-    t.start()
     try:
-      while True:
-        test_report(stub, args.name)
-        time.sleep(0.3)
+      for it in stub.Report(test_report(args.name)):
+        test_command(it, args.name)
     except KeyboardInterrupt: print(file=sys.stderr)
     # test_unary(stub)
     # test_streaming(stub)
