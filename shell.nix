@@ -1,7 +1,7 @@
 { nixpkgs ? import <nixpkgs> {} }:
 let
 	pkgs = with nixpkgs; [
-		beam28Packages.elixir_1_19 firebase-tools ];
+		beam28Packages.elixir_1_19 ];
 	shellHook =
 	''
 	alias iex='iex --erl "-kernel shell_history enabled"'
