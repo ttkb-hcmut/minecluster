@@ -1,8 +1,18 @@
-import grpc, sys, time
+import grpc, sys, time, threading
 from concurrent import futures
 # start generated
 import comm_pb2, comm_pb2_grpc
 # end generated
+
+reports = {}
+
+def killer(reports, name):
+  while reports[name]['hp'] > 0:
+    time.sleep(1)
+    reports[name]['hp'] = reports[name]['hp'] - 1
+    print(reports)
+  del reports[name]
+  print(reports)
 
 class GreeterServicer(comm_pb2_grpc.GreeterServicer):
   def SayHello(self, request, context):
@@ -14,6 +24,22 @@ class GreeterServicer(comm_pb2_grpc.GreeterServicer):
     for i in range(5):
       yield comm_pb2.HelloReply(msg=f"{i=} Introduce {(name+'i')=}")
       time.sleep(0.3)
+
+  def Delegate(self, request, context):
+    for i in range(999):
+      yield comm_pb2.Command(literal=f"print('test {i=}')")
+      time.sleep(1)
+
+  def Report(self, request, context):
+    if request.name in reports:
+      reports[request.name]['status'] = request.status
+      reports[request.name]['hp'] = 5
+    else:
+      t = threading.Thread(target=killer, args=(reports,request.name))
+      reports[request.name] = { 'status' : request.status, 'hp' : 5 }
+      t.start()
+    print(reports)
+    return comm_pb2.ReportReply()
 
 def serve():
   serving = grpc.server(futures.ThreadPoolExecutor(max_workers=10))

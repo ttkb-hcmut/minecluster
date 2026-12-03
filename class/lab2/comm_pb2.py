@@ -24,17 +24,25 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\ncomm.proto\"\x1c\n\x0cHelloRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"\x19\n\nHelloReply\x12\x0b\n\x03msg\x18\x01 \x01(\t2b\n\x07Greeter\x12&\n\x08SayHello\x12\r.HelloRequest\x1a\x0b.HelloReply\x12/\n\rLotsOfReplies\x12\r.HelloRequest\x1a\x0b.HelloReply\"\x00\x30\x01\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\ncomm.proto\"-\n\rReportContent\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0e\n\x06status\x18\x02 \x01(\t\"\r\n\x0bReportReply\" \n\x0c\x44\x65legateInit\x12\x10\n\x08metaName\x18\x01 \x01(\t\"\x1a\n\x07\x43ommand\x12\x0f\n\x07literal\x18\x01 \x01(\t\"\x1c\n\x0cHelloRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"\x19\n\nHelloReply\x12\x0b\n\x03msg\x18\x01 \x01(\t2\xb5\x01\n\x07Greeter\x12&\n\x08SayHello\x12\r.HelloRequest\x1a\x0b.HelloReply\x12/\n\rLotsOfReplies\x12\r.HelloRequest\x1a\x0b.HelloReply\"\x00\x30\x01\x12\'\n\x08\x44\x65legate\x12\r.DelegateInit\x1a\x08.Command\"\x00\x30\x01\x12(\n\x06Report\x12\x0e.ReportContent\x1a\x0c.ReportReply\"\x00\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'comm_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_HELLOREQUEST']._serialized_start=14
-  _globals['_HELLOREQUEST']._serialized_end=42
-  _globals['_HELLOREPLY']._serialized_start=44
-  _globals['_HELLOREPLY']._serialized_end=69
-  _globals['_GREETER']._serialized_start=71
-  _globals['_GREETER']._serialized_end=169
+  _globals['_REPORTCONTENT']._serialized_start=14
+  _globals['_REPORTCONTENT']._serialized_end=59
+  _globals['_REPORTREPLY']._serialized_start=61
+  _globals['_REPORTREPLY']._serialized_end=74
+  _globals['_DELEGATEINIT']._serialized_start=76
+  _globals['_DELEGATEINIT']._serialized_end=108
+  _globals['_COMMAND']._serialized_start=110
+  _globals['_COMMAND']._serialized_end=136
+  _globals['_HELLOREQUEST']._serialized_start=138
+  _globals['_HELLOREQUEST']._serialized_end=166
+  _globals['_HELLOREPLY']._serialized_start=168
+  _globals['_HELLOREPLY']._serialized_end=193
+  _globals['_GREETER']._serialized_start=196
+  _globals['_GREETER']._serialized_end=377
 # @@protoc_insertion_point(module_scope)
