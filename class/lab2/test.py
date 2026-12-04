@@ -25,8 +25,8 @@ def test_streaming(stub):
   except grpc.RpcError as e: print(f"Failed {e.code()=} {e.details()=}", file=sys.stderr)
   else: print("Okay", file=sys.stderr)
 
-def test_command(it, name):
-  cmd = it.literal
+def test_command(self, name):
+  cmd = self.literal
   print(f"{name}> {cmd}")
   exec(cmd)
 
