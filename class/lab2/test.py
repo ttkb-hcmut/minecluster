@@ -30,10 +30,7 @@ def test_command(it, name):
   print(f"{name}> {cmd}")
   exec(cmd)
 
-def main():
-  args = argparse.ArgumentParser()
-  args.add_argument('name')
-  args = args.parse_args()
+def main(args):
   print("calling to :50051", file=sys.stderr)
   with grpc.insecure_channel("localhost:50051") as chan:
     stub = comm_pb2_grpc.GreeterStub(chan)
@@ -41,7 +38,10 @@ def main():
       for it in stub.Report(test_report(args.name)):
         test_command(it, args.name)
     except KeyboardInterrupt: print(file=sys.stderr)
-    # test_unary(stub)
-    # test_streaming(stub)
 
-if __name__.__eq__('__main__'): main()
+def arguments():
+  args = argparse.ArgumentParser()
+  args.add_argument('name')
+  return args
+
+if __name__.__eq__('__main__'): main(arguments().parse_args())
