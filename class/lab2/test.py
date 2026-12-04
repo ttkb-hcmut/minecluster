@@ -28,6 +28,11 @@ def test_report(name : str):
     yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="disk-usage", type="int", value=sh.stdout.strip())
     sh = run("top -bn1 | grep \"Cpu(s)\" | awk '{print 100 - $8}'")
     yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="cpu-usage", type="int", value=sh.stdout.strip())
+    sh = run("iostat -d -k 1 2 | awk 'NR>7 {read+=$3} END {print read}'")
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="read-out", type="int", value=sh.stdout.strip())
+    sh = run("iostat -d -k 1 2 | awk 'NR>7 {write+=$4} END {print write}'")
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="write-out", type="int", value=sh.stdout.strip())
+    # sh = run("ifstat -i tailscale0 1 1 | awk 'NR>2 {print $1}'")
     # yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="read-in", type="int", value=sh.stdout.strip())
     time.sleep(1)
 
@@ -44,7 +49,7 @@ def test_command(self, name : str):
   exec(cmd)
 
 def main(args):
-  for cmd in ["free", "top"]: assert cmd_exist(cmd)
+  for cmd in ["free", "top", "iostat"]: assert cmd_exist(cmd)
   print("calling to :50051", file=sys.stderr)
   with grpc.insecure_channel(f"{args.host}:50051") as chan:
     stub = comm_pb2_grpc.GreeterStub(chan)
