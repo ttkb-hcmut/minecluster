@@ -1,4 +1,4 @@
-import grpc, sys, threading, argparse, time
+import grpc, sys, threading, argparse, time, subprocess
 # start generated
 import comm_pb2, comm_pb2_grpc
 # end generated
@@ -12,10 +12,14 @@ def test_unary(stub):
   else:
     print("Okay", file=sys.stderr)
 
-def test_report(name):
+def test_report(name : str):
+  sh = subprocess.run("hostname", shell=True, capture_output=True, text=True)
+  hostname = sh.stdout
   while True:
-    re = comm_pb2.ReportContent(name=name, status="STATUS_OK")
-    yield re
+    sh = subprocess.run("free | awk '/^Mem:/ { printf(\"%.2f\\n\", $3/$2 * 100) }'", shell=True, capture_output=True, text=True)
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="memory-usage", type="int", value=sh.stdout)
+    sh = subprocess.run("top -bn1 | grep \"Cpu(s)\" | awk '{print 100 - $8}'", shell=True, capture_output=True, text=True)
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="cpu-usage", type="int", value=sh.stdout)
     time.sleep(1)
 
 def test_streaming(stub):
@@ -25,8 +29,8 @@ def test_streaming(stub):
   except grpc.RpcError as e: print(f"Failed {e.code()=} {e.details()=}", file=sys.stderr)
   else: print("Okay", file=sys.stderr)
 
-def test_command(it, name):
-  cmd = it.literal
+def test_command(self, name : str):
+  cmd = self.literal
   print(f"{name}> {cmd}")
   exec(cmd)
 
