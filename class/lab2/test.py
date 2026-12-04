@@ -33,9 +33,10 @@ def test_command(it, name):
 def main():
   args = argparse.ArgumentParser()
   args.add_argument('name')
+  args.add_argument('host',default = "localhost")
   args = args.parse_args()
   print("calling to :50051", file=sys.stderr)
-  with grpc.insecure_channel("localhost:50051") as chan:
+  with grpc.insecure_channel(f"{args.host}:50051") as chan:
     stub = comm_pb2_grpc.GreeterStub(chan)
     try:
       for it in stub.Report(test_report(args.name)):
