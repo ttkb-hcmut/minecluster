@@ -12,7 +12,7 @@
 	authors: [Lê Công Minh Khang, Lê Nguyễn Gia Bảo, Lê Anh Duy]
 )
 #pagebreak()
-#set page(margin: (x: 5cm, y: 5cm))
+// #set page(margin: (x: 5cm, y: 5cm))
 #set heading(numbering: "I.1.")
 
 
