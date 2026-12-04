@@ -46,7 +46,7 @@ class GreeterStub(object):
                 _registered_method=True)
         self.Report = channel.stream_stream(
                 '/Greeter/Report',
-                request_serializer=comm__pb2.ReportContent.SerializeToString,
+                request_serializer=comm__pb2.ReportPart.SerializeToString,
                 response_deserializer=comm__pb2.Command.FromString,
                 _registered_method=True)
 
@@ -87,7 +87,7 @@ def add_GreeterServicer_to_server(servicer, server):
             ),
             'Report': grpc.stream_stream_rpc_method_handler(
                     servicer.Report,
-                    request_deserializer=comm__pb2.ReportContent.FromString,
+                    request_deserializer=comm__pb2.ReportPart.FromString,
                     response_serializer=comm__pb2.Command.SerializeToString,
             ),
     }
@@ -170,7 +170,7 @@ class Greeter(object):
             request_iterator,
             target,
             '/Greeter/Report',
-            comm__pb2.ReportContent.SerializeToString,
+            comm__pb2.ReportPart.SerializeToString,
             comm__pb2.Command.FromString,
             options,
             channel_credentials,
