@@ -17,7 +17,7 @@ def test_report(name : str):
   hostname = sh.stdout.strip()
   while True:
     sh = subprocess.run("free | awk '/^Mem:/ { printf(\"%.2f\\n\", $3/$2 * 100) }'", shell=True, capture_output=True, text=True)
-    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="memory-usage", type="int", value=sh.stdout.strip())
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="disk-usage", type="int", value=sh.stdout.strip())
     sh = subprocess.run("top -bn1 | grep \"Cpu(s)\" | awk '{print 100 - $8}'", shell=True, capture_output=True, text=True)
     yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="cpu-usage", type="int", value=sh.stdout.strip())
     # sh = subprocess.run("iostat -d -k 1 2 | awk 'NR>7 {read+=$3} END {print read}'", shell=True, capture_output=True, text=True)
