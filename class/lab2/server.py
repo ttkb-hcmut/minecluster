@@ -6,7 +6,7 @@ import comm_pb2, comm_pb2_grpc
 
 reports = {}
 
-def killer(reports, name):
+def killer(reports, name : str):
   while reports[name]['hp'] > 0:
     time.sleep(1)
     reports[name]['hp'] = reports[name]['hp'] - 1
