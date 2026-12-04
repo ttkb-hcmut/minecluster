@@ -3,6 +3,14 @@ import grpc, sys, threading, argparse, time, subprocess
 import comm_pb2, comm_pb2_grpc
 # end generated
 
+def run(cmd):
+  sh = subprocess.run(["bash", "-o", "pipefail", "-c", cmd], capture_output=True, check=True)
+  return sh
+
+def cmd_exist(self):
+  sh = subprocess.run(f"which {self}", shell=True, capture_output=True, check=True)
+  return sh.stdout.strip() != ""
+
 def test_unary(stub):
   try:
     res = stub.SayHello(comm_pb2.HelloRequest(name="Nh"), timeout=2.0)
@@ -13,19 +21,13 @@ def test_unary(stub):
     print("Okay", file=sys.stderr)
 
 def test_report(name : str):
-  sh = subprocess.run("hostname", shell=True, capture_output=True, text=True)
+  sh = run("hostname")
   hostname = sh.stdout.strip()
   while True:
-    sh = subprocess.run("free | awk '/^Mem:/ { printf(\"%.2f\\n\", $3/$2 * 100) }'", shell=True, capture_output=True, text=True)
+    sh = run("free | awk '/^Mem:/ { printf(\"%.2f\\n\", $3/$2 * 100) }'")
     yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="disk-usage", type="int", value=sh.stdout.strip())
-    sh = subprocess.run("top -bn1 | grep \"Cpu(s)\" | awk '{print 100 - $8}'", shell=True, capture_output=True, text=True)
+    sh = run("top -bn1 | grep \"Cpu(s)\" | awk '{print 100 - $8}'")
     yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="cpu-usage", type="int", value=sh.stdout.strip())
-    # sh = subprocess.run("iostat -d -k 1 2 | awk 'NR>7 {read+=$3} END {print read}'", shell=True, capture_output=True, text=True)
-    # if sh.returncode != 0: raise OSError("failed to run iostat")
-    # yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="read-out", type="int", value=sh.stdout.strip())
-    # sh = subprocess.run("iostat -d -k 1 2 | awk 'NR>7 {write+=$4} END {print write}'", shell=True, capture_output=True, text=True)
-    # yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="write-out", type="int", value=sh.stdout.strip())
-    # sh = subprocess.run("ifstat tailscale0 1 1 | awk 'NR>2 {print $1}'", shell=True, capture_output=True, text=True)
     # yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="read-in", type="int", value=sh.stdout.strip())
     time.sleep(1)
 
@@ -42,6 +44,7 @@ def test_command(self, name : str):
   exec(cmd)
 
 def main(args):
+  for cmd in ["free", "top"]: assert cmd_exist(cmd)
   print("calling to :50051", file=sys.stderr)
   with grpc.insecure_channel(f"{args.host}:50051") as chan:
     stub = comm_pb2_grpc.GreeterStub(chan)
