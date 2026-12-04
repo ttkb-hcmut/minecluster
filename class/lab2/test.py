@@ -50,10 +50,10 @@ def main(args):
         test_command(it, args.name)
     except KeyboardInterrupt: print(file=sys.stderr)
 
-def arguments():
+def command():
   args = argparse.ArgumentParser()
   args.add_argument('name')
   args.add_argument('host',default = "localhost")
   return args
 
-if __name__.__eq__('__main__'): main(arguments().parse_args())
+if __name__.__eq__('__main__'): main(command().parse_args())
