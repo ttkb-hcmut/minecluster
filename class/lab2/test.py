@@ -54,14 +54,22 @@ def main(args):
   with grpc.insecure_channel(f"{args.host}:50051") as chan:
     stub = comm_pb2_grpc.GreeterStub(chan)
     try:
-      for it in stub.Report(test_report(args.name)):
-        test_command(it, args.name)
+      for it in stub.Report(test_report(args.name)): test_command(it, args.name)
     except KeyboardInterrupt: print(file=sys.stderr)
+
+def name(args):
+  args.add_argument('name') # in-place registration
+  return args
+
+def host(args):
+  args.add_argument('host',
+    default = "localhost"
+  ) # in-place registration
+  return args
 
 def command():
   args = argparse.ArgumentParser()
-  args.add_argument('name')
-  args.add_argument('host',default = "localhost")
+  for a in [name, host]: args = a(args)
   return args
 
 if __name__.__eq__('__main__'): main(command().parse_args())
