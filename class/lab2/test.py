@@ -8,7 +8,7 @@ def run(cmd):
   return sh
 
 def cmd_exist(self):
-  sh = subprocess.run(f"which {self}", shell=True, capture_output=True, check=True)
+  sh = subprocess.run(f"which {self().progname}", shell=True, capture_output=True, check=True)
   return sh.stdout.strip() != ""
 
 def test_unary(stub):
@@ -45,11 +45,17 @@ def test_streaming(stub):
 
 def test_command(self, name : str):
   cmd = self.literal
-  print(f"{name}> {cmd}")
+  print(f"{name}> {cmd}", file=sys.stderr)
   exec(cmd)
 
+class free: progname = "free"
+
+class top: progname = "top"
+
+class iostat: progname = "iostat"
+
 def main(args):
-  for cmd in ["free", "top", "iostat"]: assert cmd_exist(cmd)
+  for cmd in [free, top, iostat]: assert cmd_exist(cmd)
   print("calling to :50051", file=sys.stderr)
   with grpc.insecure_channel(f"{args.host}:50051") as chan:
     stub = comm_pb2_grpc.GreeterStub(chan)
