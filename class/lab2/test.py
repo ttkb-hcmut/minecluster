@@ -3,6 +3,14 @@ import grpc, sys, threading, argparse, time, subprocess
 import comm_pb2, comm_pb2_grpc
 # end generated
 
+def run(cmd):
+  sh = subprocess.run(["bash", "-o", "pipefail", "-c", cmd], capture_output=True, check=True)
+  return sh
+
+def cmd_exist(self):
+  sh = subprocess.run(f"which {self().progname}", shell=True, capture_output=True, check=True)
+  return sh.stdout.strip() != ""
+
 def test_unary(stub):
   try:
     res = stub.SayHello(comm_pb2.HelloRequest(name="Nh"), timeout=2.0)
@@ -13,13 +21,19 @@ def test_unary(stub):
     print("Okay", file=sys.stderr)
 
 def test_report(name : str):
-  sh = subprocess.run("hostname", shell=True, capture_output=True, text=True)
-  hostname = sh.stdout
+  sh = run("hostname")
+  hostname = sh.stdout.strip()
   while True:
-    sh = subprocess.run("free | awk '/^Mem:/ { printf(\"%.2f\\n\", $3/$2 * 100) }'", shell=True, capture_output=True, text=True)
-    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="memory-usage", type="int", value=sh.stdout)
-    sh = subprocess.run("top -bn1 | grep \"Cpu(s)\" | awk '{print 100 - $8}'", shell=True, capture_output=True, text=True)
-    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="cpu-usage", type="int", value=sh.stdout)
+    sh = run("free | awk '/^Mem:/ { printf(\"%.2f\\n\", $3/$2 * 100) }'")
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="disk-usage", type="int", value=sh.stdout.strip())
+    sh = run("top -bn1 | grep \"Cpu(s)\" | awk '{print 100 - $8}'")
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="cpu-usage", type="int", value=sh.stdout.strip())
+    sh = run("iostat -d -k 1 2 | awk 'NR>7 {read+=$3} END {print read}'")
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="read-out", type="int", value=sh.stdout.strip())
+    sh = run("iostat -d -k 1 2 | awk 'NR>7 {write+=$4} END {print write}'")
+    yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="write-out", type="int", value=sh.stdout.strip())
+    # sh = run("ifstat -i tailscale0 1 1 | awk 'NR>2 {print $1}'")
+    # yield comm_pb2.ReportPart(name=name, status="STATUS_OK", hostname=hostname, key="read-in", type="int", value=sh.stdout.strip())
     time.sleep(1)
 
 def test_streaming(stub):
@@ -31,21 +45,37 @@ def test_streaming(stub):
 
 def test_command(self, name : str):
   cmd = self.literal
-  print(f"{name}> {cmd}")
+  print(f"{name}> {cmd}", file=sys.stderr)
   exec(cmd)
 
-def main():
-  args = argparse.ArgumentParser()
-  args.add_argument('name')
-  args = args.parse_args()
+class free: progname = "free"
+
+class top: progname = "top"
+
+class iostat: progname = "iostat"
+
+def main(args):
+  for cmd in [free, top, iostat]: assert cmd_exist(cmd)
   print("calling to :50051", file=sys.stderr)
-  with grpc.insecure_channel("localhost:50051") as chan:
+  with grpc.insecure_channel(f"{args.host}:50051") as chan:
     stub = comm_pb2_grpc.GreeterStub(chan)
     try:
-      for it in stub.Report(test_report(args.name)):
-        test_command(it, args.name)
+      for it in stub.Report(test_report(args.name)): test_command(it, args.name)
     except KeyboardInterrupt: print(file=sys.stderr)
-    # test_unary(stub)
-    # test_streaming(stub)
 
-if __name__.__eq__('__main__'): main()
+def name(args):
+  args.add_argument('name') # in-place registration
+  return args
+
+def host(args):
+  args.add_argument('host',
+    default = "localhost"
+  ) # in-place registration
+  return args
+
+def command():
+  args = argparse.ArgumentParser()
+  for a in [name, host]: args = a(args)
+  return args
+
+if __name__.__eq__('__main__'): main(command().parse_args())
