@@ -1,0 +1,21 @@
+fstar-session:
+  type: chapter
+  title: Secure multi-party sessions in F star
+  chapter: 4
+  parent:
+    type: book
+    title: Secure Distributed Programing with Value-Dependent Types
+metaocaml-session:
+  type: article
+  title: Session Types without Sophistry
+  author:
+    - Oleg Kiselyov
+    - Keigo Imai
+ocaml-gadt:
+  type: web
+  title: Generalized algebraic datatypes
+  url: https://ocaml.org/manual/5.5/gadts-tutorial.html
+hs-gadt:
+  type: web
+  title: Generalised Algebraic Data Types (GADTs)
+  url: https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/gadt.html

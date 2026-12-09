@@ -32,8 +32,10 @@ class GreeterServicer(comm_pb2_grpc.GreeterServicer):
         reports[request.name]['hp'] = 5
       else:
         t = threading.Thread(target=killer, args=(reports,request.name))
-        reports[request.name] = { 'status' : request.status, 'hp' : 5 }
+        stat = {}
+        reports[request.name] = { 'status' : request.status, 'hp' : 5, 'stat' : stat }
         t.start()
+      reports[request.name]['stat'][request.key] = request.value
       print(reports)
       yield comm_pb2.Command(literal=f"print('test ok {request.name}')")
 

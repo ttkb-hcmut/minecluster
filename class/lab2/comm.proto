@@ -3,12 +3,16 @@ syntax = "proto3";
 service Greeter {
   rpc SayHello (HelloRequest) returns (HelloReply);
   rpc LotsOfReplies (HelloRequest) returns (stream HelloReply) {}
-  rpc Report (stream ReportContent) returns (stream Command) {}
+  rpc Report (stream ReportPart) returns (stream Command) {}
 }
 
-message ReportContent {
+message ReportPart {
   string name = 1;
   string status = 2;
+  string hostname = 3;
+  string key = 4;
+  string type = 5;
+  string value = 6;
 }
 
 message DelegateInit {

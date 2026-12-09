@@ -24,23 +24,23 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\ncomm.proto\"-\n\rReportContent\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0e\n\x06status\x18\x02 \x01(\t\" \n\x0c\x44\x65legateInit\x12\x10\n\x08metaName\x18\x01 \x01(\t\"\x1a\n\x07\x43ommand\x12\x0f\n\x07literal\x18\x01 \x01(\t\"\x1c\n\x0cHelloRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"\x19\n\nHelloReply\x12\x0b\n\x03msg\x18\x01 \x01(\t2\x8c\x01\n\x07Greeter\x12&\n\x08SayHello\x12\r.HelloRequest\x1a\x0b.HelloReply\x12/\n\rLotsOfReplies\x12\r.HelloRequest\x1a\x0b.HelloReply\"\x00\x30\x01\x12(\n\x06Report\x12\x0e.ReportContent\x1a\x08.Command\"\x00(\x01\x30\x01\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\ncomm.proto\"f\n\nReportPart\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0e\n\x06status\x18\x02 \x01(\t\x12\x10\n\x08hostname\x18\x03 \x01(\t\x12\x0b\n\x03key\x18\x04 \x01(\t\x12\x0c\n\x04type\x18\x05 \x01(\t\x12\r\n\x05value\x18\x06 \x01(\t\" \n\x0c\x44\x65legateInit\x12\x10\n\x08metaName\x18\x01 \x01(\t\"\x1a\n\x07\x43ommand\x12\x0f\n\x07literal\x18\x01 \x01(\t\"\x1c\n\x0cHelloRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"\x19\n\nHelloReply\x12\x0b\n\x03msg\x18\x01 \x01(\t2\x89\x01\n\x07Greeter\x12&\n\x08SayHello\x12\r.HelloRequest\x1a\x0b.HelloReply\x12/\n\rLotsOfReplies\x12\r.HelloRequest\x1a\x0b.HelloReply\"\x00\x30\x01\x12%\n\x06Report\x12\x0b.ReportPart\x1a\x08.Command\"\x00(\x01\x30\x01\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'comm_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_REPORTCONTENT']._serialized_start=14
-  _globals['_REPORTCONTENT']._serialized_end=59
-  _globals['_DELEGATEINIT']._serialized_start=61
-  _globals['_DELEGATEINIT']._serialized_end=93
-  _globals['_COMMAND']._serialized_start=95
-  _globals['_COMMAND']._serialized_end=121
-  _globals['_HELLOREQUEST']._serialized_start=123
-  _globals['_HELLOREQUEST']._serialized_end=151
-  _globals['_HELLOREPLY']._serialized_start=153
-  _globals['_HELLOREPLY']._serialized_end=178
-  _globals['_GREETER']._serialized_start=181
-  _globals['_GREETER']._serialized_end=321
+  _globals['_REPORTPART']._serialized_start=14
+  _globals['_REPORTPART']._serialized_end=116
+  _globals['_DELEGATEINIT']._serialized_start=118
+  _globals['_DELEGATEINIT']._serialized_end=150
+  _globals['_COMMAND']._serialized_start=152
+  _globals['_COMMAND']._serialized_end=178
+  _globals['_HELLOREQUEST']._serialized_start=180
+  _globals['_HELLOREQUEST']._serialized_end=208
+  _globals['_HELLOREPLY']._serialized_start=210
+  _globals['_HELLOREPLY']._serialized_end=235
+  _globals['_GREETER']._serialized_start=238
+  _globals['_GREETER']._serialized_end=375
 # @@protoc_insertion_point(module_scope)
