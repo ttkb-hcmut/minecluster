@@ -11,3 +11,11 @@ metaocaml-session:
   author:
     - Oleg Kiselyov
     - Keigo Imai
+ocaml-gadt:
+  type: web
+  title: Generalized algebraic datatypes
+  url: https://ocaml.org/manual/5.5/gadts-tutorial.html
+hs-gadt:
+  type: web
+  title: Generalised Algebraic Data Types (GADTs)
+  url: https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/gadt.html
