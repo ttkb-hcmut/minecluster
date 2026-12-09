@@ -71,6 +71,7 @@
 
 	set par(justify: false)
 
+  box(width: 100cm, 
   align(center)[
     #v(1.2cm)
     
@@ -112,6 +113,7 @@
       #normalsize(bold[Current version: ] + version)
     ]
   ]
+  )
 }
 
 #let cover = cover1
