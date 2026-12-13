@@ -37,12 +37,16 @@ defmodule Broadcast do
 
         case :os.type() do
         {:unix, :linux} ->
-          System.cmd("notify-send", ["#{src}#{
-            case group do
-              nil -> ""
-              _ -> " - #{group}"
-            end
-          }: #{msg}"])
+          case System.find_executable("notify-send") do
+            nil -> nil
+            _ ->
+              System.cmd("notify-send", ["#{src}#{
+                case group do
+                  nil -> ""
+                  _ -> " - #{group}"
+                end
+              }: #{msg}"])
+          end
         _ -> nil
         end
         Broadcast.runMsgServer()

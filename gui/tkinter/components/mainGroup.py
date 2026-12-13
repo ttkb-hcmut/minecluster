@@ -236,7 +236,7 @@ class GroupControls(ttk.Frame):
     
     controller.subscribe("groupStatusName"  , lambda data: self.refreshCurrentConnectedGroup(data,"name")  )
     controller.subscribe("groupStatusCookie", lambda data: self.refreshCurrentConnectedGroup(data,"cookie"))
-    controller.subscribe("groupStatusServer", lambda data: self.s_servered.set(data is not None))
+    controller.subscribe("groupStatusServer", lambda data: self.s_servered.set(data not in [None,"",[None]]))
     self.refreshCurrentConnectedGroup(controller.get("groupStatusName"),"name")  
     self.refreshCurrentConnectedGroup(controller.get("groupStatusCookie"),"cookie")
   def makeGroup(self,controller):
