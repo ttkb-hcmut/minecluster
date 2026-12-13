@@ -15,7 +15,10 @@ defmodule Testings do
     Wit.runCommand(["config","logLevel","info","detail","warning","error"])
   end
   def t_connectTo() do
-    Wit.runCommand(["connect",IO.gets("enter address to connect to: ")])
+    case IO.gets("Enter the address to connect to: ") do
+      "" -> nil
+      a -> Wit.runCommand(["connect",a])
+    end
   end
   def t_start() do
     Wit.runCommand(["start"])
