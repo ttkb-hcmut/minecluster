@@ -16,3 +16,8 @@ IEx.configure(
   ]
 )
 NodeCore.initialize()
+case System.argv do
+  [] -> nil
+  l ->
+    l |> Enum.map(fn e -> Testings.run(e) end)
+end
